@@ -7,9 +7,40 @@ import Loader from '../../Components/Loader/Loader';
 import { UserAuth } from '../../Context/AuthContext';
 import Button from '../../Components/Button/Button';
 
-// import Prism from 'prismjs';
-// import 'prismjs/themes/prism.css';
-// import 'prismjs/themes/prism-tomorrow.css'
+import Prism from 'prismjs';
+import 'prismjs/themes/prism-tomorrow.css';
+import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-python';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-bash';
+import 'prismjs/components/prism-json';
+import 'prismjs/components/prism-markup';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-c';
+import 'prismjs/components/prism-cpp';
+import 'prismjs/components/prism-java';
+import 'prismjs/components/prism-sql';
+import 'prismjs/components/prism-yaml';
+import 'prismjs/components/prism-markdown';
+
+const detectLanguage = (code) => {
+  const trimmed = code.trim();
+
+  if (/^#!\s*\/bin\/(ba)?sh|^\$\s|^sudo\s|^apt\s|^echo\s|^\[/.test(trimmed)) return 'bash';
+  if (/^<(!DOCTYPE|html|head|body|div|span|ul|ol|table|form|input|button|section|article|nav|header|footer)[\s>]/i.test(trimmed)) return 'markup';
+  if (/^[{[]\s*"[\w-]+"\s*:/.test(trimmed) || /^\[[\s\S]*\]$/.test(trimmed)) return 'json';
+  if (/^(def |class .*:|import |from .* import|print\(|elif |self\.|while |for .* in.*:)/.test(trimmed)) return 'python';
+  if (/\{\s*[\w-]+\s*:/.test(trimmed) && /[;{}]$/.test(trimmed) && !/=>|function|const|let|var/.test(trimmed)) return 'css';
+  if (/\bfunction\s+\w+\s*\(|=>\s*\{|const\s+\w+\s*=|let\s+\w+\s*=|var\s+\w+\s*=|document\.|window\.|console\.|alert\(|\.then\(|import\s.*from\s|export\s(default|const|function)|class\s+\w+\s*(extends|{)/.test(trimmed)) return 'javascript';
+  if (/\bSELECT\b|\bINSERT\b|\bUPDATE\b|\bDELETE\b|\bCREATE\b|\bALTER\b|\bDROP\b/i.test(trimmed)) return 'sql';
+  if (/^---\n/.test(trimmed) || /^\w+:\s/.test(trimmed)) return 'yaml';
+  if (/^#\s+\w/.test(trimmed) && /^[-*]\s/m.test(trimmed)) return 'markdown';
+  if (/\bSystem\.out\.print|#include\s|std::|printf\(|scanf\(/.test(trimmed)) return 'c';
+  if (/^\s*</.test(trimmed)) return 'markup';
+
+  return 'javascript';
+};
 
 const Post = () => {
 
@@ -56,9 +87,28 @@ const Post = () => {
       fetchPost();
     }
 
-    // Prism.highlightAll();
-
   }, [slug]);
+
+  useEffect(() => {
+    if (post) {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('pre.ql-syntax').forEach((pre) => {
+          let code = pre.querySelector('code');
+          if (!code) {
+            code = document.createElement('code');
+            code.innerHTML = pre.innerHTML;
+            pre.innerHTML = '';
+            pre.appendChild(code);
+          }
+          if (!code.className || !code.className.startsWith('language-')) {
+            const lang = detectLanguage(code.textContent);
+            code.className = `language-${lang}`;
+          }
+        });
+        Prism.highlightAll();
+      });
+    }
+  }, [post]);
 
   if (redirectToErrorPage) {
     return <Navigate to="/404" replace />;
