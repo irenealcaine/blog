@@ -5,6 +5,8 @@ import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db } from '../../Firebase/firebase-config'
 import Loader from '../../Components/Loader/Loader';
 import { UserAuth } from '../../Context/AuthContext';
+import usePageMeta from '../../hooks/usePageMeta';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../../constants/site';
 
 const Home = () => {
 
@@ -64,6 +66,26 @@ const Home = () => {
       unsub();
     };
   }, []);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": SITE_NAME,
+    "url": `${SITE_URL}/`,
+    "blogPost": data.map((post) => ({
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "url": `${SITE_URL}/${post.slug}`,
+      "datePublished": post.date?.toDate ? post.date.toDate().toISOString() : undefined
+    }))
+  }
+
+  usePageMeta({
+    title: "Blog de Irene | Desarrollo web y programación",
+    description: SITE_DESCRIPTION,
+    path: "/",
+    jsonLd
+  })
 
   return (
     <>

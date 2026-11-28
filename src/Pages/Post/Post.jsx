@@ -6,6 +6,9 @@ import './Post.css'
 import Loader from '../../Components/Loader/Loader';
 import { UserAuth } from '../../Context/AuthContext';
 import Button from '../../Components/Button/Button';
+import usePageMeta from '../../hooks/usePageMeta';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_URL } from '../../constants/site';
+import { stripHtml } from '../../utils/stripHtml';
 
 import Prism from 'prismjs';
 import 'prismjs/themes/prism-tomorrow.css';
@@ -109,6 +112,38 @@ const Post = () => {
       });
     }
   }, [post]);
+
+  const postTitle = post?.title ? `${post.title} | Blog de Irene` : "Blog de Irene"
+  const postDescription = post?.content ? stripHtml(post.content).slice(0, 155) : SITE_DESCRIPTION
+  const jsonLd = post ? {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "url": `${SITE_URL}/${post.slug}`,
+    "datePublished": post.date?.toDate ? post.date.toDate().toISOString() : undefined,
+    "dateModified": post.updatedAt?.toDate ? post.updatedAt.toDate().toISOString() : undefined,
+    "author": {
+      "@type": "Person",
+      "name": SITE_AUTHOR
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": SITE_AUTHOR
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/${post.slug}`
+    },
+    "description": postDescription
+  } : null
+
+  usePageMeta({
+    title: postTitle,
+    description: postDescription,
+    path: `/${slug}`,
+    type: "article",
+    jsonLd
+  })
 
   if (redirectToErrorPage) {
     return <Navigate to="/404" replace />;

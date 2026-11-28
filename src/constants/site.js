@@ -1,0 +1,5 @@
+export const SITE_URL = "https://blogdeirene.netlify.app"
+export const SITE_NAME = "Blog de Irene"
+export const SITE_AUTHOR = "Irene Alcaine"
+export const SITE_DESCRIPTION = "Blog personal de Irene Alcaine sobre desarrollo web, programación y tecnología."
+export const SITE_LOCALE = "es_ES"

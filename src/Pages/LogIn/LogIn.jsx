@@ -3,6 +3,7 @@ import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { useNavigate, Link } from 'react-router-dom';
 import Input from '../../Components/Input/Input';
 import Button from '../../Components/Button/Button';
+import usePageMeta from '../../hooks/usePageMeta';
 import './Login.css'
 
 const LogIn = () => {
@@ -10,6 +11,13 @@ const LogIn = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate()
+
+  usePageMeta({
+    title: "Iniciar sesión | Blog de Irene",
+    description: "Acceso al área privada del Blog de Irene.",
+    path: "/log-in",
+    robots: "noindex, nofollow"
+  })
 
   const handleLogin = async (e) => {
     e.preventDefault();

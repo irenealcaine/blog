@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /log-in
+Disallow: /new-post
+Disallow: /edit-post/
+
+Sitemap: https://blogdeirene.netlify.app/sitemap.xml
