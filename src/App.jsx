@@ -16,14 +16,17 @@ function App() {
     <div className="app">
       <AuthContextProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/404" element={<NotFound />} />
-            <Route path="/:slug" element={<Post />} />
-            <Route path="/log-in" element={<LogIn />} />
-            <Route path="/new-post" element={<ProtectedRoute><NewPost /></ProtectedRoute>} />
-            <Route path="/edit-post/:id" element={<ProtectedRoute><EditPost /></ProtectedRoute>} />
-          </Routes>
+          <a href="#contenido" className="skip-link">Saltar al contenido</a>
+          <main id="contenido" tabIndex={-1}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/404" element={<NotFound />} />
+              <Route path="/:slug" element={<Post />} />
+              <Route path="/log-in" element={<LogIn />} />
+              <Route path="/new-post" element={<ProtectedRoute><NewPost /></ProtectedRoute>} />
+              <Route path="/edit-post/:id" element={<ProtectedRoute><EditPost /></ProtectedRoute>} />
+            </Routes>
+          </main>
           <Footer />
         </BrowserRouter>
       </AuthContextProvider>

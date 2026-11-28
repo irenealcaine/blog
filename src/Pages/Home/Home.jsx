@@ -68,8 +68,8 @@ const Home = () => {
   return (
     <>
       {user && (
-        <div className="login-indicator" title="Sesión iniciada">
-          <span className="status-dot"></span>
+        <div className="login-indicator" role="status" aria-label="Sesión iniciada">
+          <span className="status-dot" aria-hidden="true"></span>
         </div>
       )}
       <div className="blog-container">
@@ -82,15 +82,15 @@ const Home = () => {
               <Link to={`/${post.slug}`}><h2 className="blog-card-slug">/{post.slug}</h2></Link>
               {user && (
                 <div className="post-actions">
-                  <Link to={`/edit-post/${post.id}`} className="edit-dot-link" title="Editar post">
-                    <span className="edit-dot"></span>
+                  <Link to={`/edit-post/${post.id}`} className="edit-dot-link" aria-label={`Editar post: ${post.title}`}>
+                    <span className="edit-dot" aria-hidden="true"></span>
                   </Link>
                   <button 
                     onClick={() => handleDelete(post.id, post.title)}
                     className="delete-dot-button" 
-                    title="Borrar post"
+                    aria-label={`Borrar post: ${post.title}`}
                   >
-                    <span className="delete-dot"></span>
+                    <span className="delete-dot" aria-hidden="true"></span>
                   </button>
                 </div>
               )}

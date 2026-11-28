@@ -24,26 +24,33 @@ const LogIn = () => {
 
   return (
     <div>
-      <Link to={'/'}>../</Link>
-      <form className='form' onSubmit={handleLogin}>
+      <Link to={'/'} aria-label="Volver al inicio">../</Link>
+      <form className='form' onSubmit={handleLogin} noValidate>
+        <h1>Iniciar sesión</h1>
 
         <Input
-          type={'email'}
+          id="email"
+          label="Correo electrónico"
+          type="email"
+          autoComplete="email"
           value={email}
-          placeholder={"Correo electrónico"}
+          placeholder="Correo electrónico"
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <Input
-          type={'password'}
+          id="password"
+          label="Contraseña"
+          type="password"
+          autoComplete="current-password"
           value={password}
-          placeholder={"Contraseña"}
+          placeholder="Contraseña"
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <Button type={'submit'} value={'Iniciar sesión'} />
+        <Button type="submit" value="Iniciar sesión" />
 
-        {error && <p className='error'>{error}</p>}
+        {error && <p className='error' role="alert">{error}</p>}
       </form>
     </div>
   );

@@ -56,8 +56,11 @@
 
     .edit-dot-link {
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
     }
 
     .edit-dot {
@@ -79,8 +82,11 @@
       border: none;
       cursor: pointer;
       padding: 0;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
     }
 
     .delete-dot {

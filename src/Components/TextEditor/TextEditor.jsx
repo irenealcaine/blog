@@ -101,6 +101,8 @@ const TextEditor = ({ editMode = false }) => {
       ) : (
         <>
           <Input
+            id="title"
+            label="Título"
             type={'text'}
             placeholder={'Título'}
             value={titleValue}
@@ -108,6 +110,8 @@ const TextEditor = ({ editMode = false }) => {
           />
 
           <Input
+            id="slug"
+            label="Slug"
             type={'text'}
             placeholder={'Slug'}
             value={slugValue}
@@ -119,7 +123,8 @@ const TextEditor = ({ editMode = false }) => {
             modules={modules}
             formats={formats}
             value={value}
-            onChange={setValue} />
+            onChange={setValue}
+            placeholder="Contenido del post..." />
 
           <Button className="submit-button" onClick={handleSubmit} value={editMode ? 'Actualizar' : 'Enviar'} />
         </>

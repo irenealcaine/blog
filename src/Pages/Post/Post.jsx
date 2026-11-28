@@ -123,7 +123,7 @@ const Post = () => {
     <div className='post'>
 
       <header>
-        <Link to={'/'}>../</Link>
+        <Link to={'/'} aria-label="Volver al inicio">../</Link>
         <p>{post?.date?.toDate().toLocaleDateString()}</p>
       </header>
       {loading && <Loader />}
